@@ -1,0 +1,27 @@
+{
+  "name": "ezbot",
+  "productName": "EZbot",
+  "version": "0.1.0",
+  "description": "Roda teus bots (Discord e afins) em Node ou Python direto do PC, religando sozinho se cair.",
+  "main": "src/main.js",
+  "author": "Caio Damasceno de Carvalho",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/CaioDamascenoLK/EZbot.git" },
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/bots.test.js",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.caiodamasceno.ezbot",
+    "productName": "EZbot",
+    "files": ["src/**/*", "renderer/**/*", "assets/**/*", "package.json"],
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "EZbot-Setup-${version}.${ext}" },
+    "publish": [{ "provider": "github", "owner": "CaioDamascenoLK", "repo": "EZbot", "releaseType": "release" }]
+  }
+}
